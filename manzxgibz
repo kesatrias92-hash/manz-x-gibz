@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MANZ BRO</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet"><link href="https://fonts.cdnfonts.com/css/ghastly-panic" rel="stylesheet">
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+<style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}body{background:#000;color:#fff;overflow:hidden}
+#intro{position:fixed;inset:0;background:#000;z-index:999;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:opacity .8s ease,visibility .8s ease}#intro.fade-out{opacity:0;visibility:hidden}
+.manz-intro{font-family:'Ghastly Panic',cursive;font-size:110px;line-height:1;letter-spacing:8px;color:#fff;text-align:center;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;text-shadow:0 0 8px rgba(0,229,255,.9),0 0 18px rgba(255,0,225,.6),2px 2px 0 #000;transform:rotate(-2deg);animation:manzIn 5s ease forwards}
+@keyframes manzIn{0%{opacity:0;transform:rotate(-2deg) scale(.85)}15%{opacity:1;transform:rotate(-2deg) scale(1)}80%{opacity:1;transform:rotate(-2deg) scale(1)}100%{opacity:0;transform:rotate(-2deg) scale(1.05)}}
+.intro-sub{margin-top:2px;font-size:11px;letter-spacing:7px;color:#00e5ff;font-weight:700;text-shadow:0 0 6px rgba(0,229,255,.8);animation:manzIn 5s ease forwards}
+.skip-btn{position:absolute;top:20px;right:20px;z-index:50;background:rgba(0,0,0,.75);color:#00e5ff;padding:12px 22px;border:1px solid rgba(0,229,255,.5);border-radius:12px;font-family:'Bebas Neue';font-size:22px;letter-spacing:3px;cursor:pointer}
+#main{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;transform:translateY(20px) scale(.98);transition:opacity .8s ease,transform .8s ease;position:relative;overflow-y:auto;flex-direction:column;gap:12px;z-index:1}
+#main.show{opacity:1;transform:translateY(0) scale(1)}#main.hidden{opacity:0;pointer-events:none}
+#bgVideo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.75;z-index:0}
+.bg-overlay{position:absolute;inset:0;background:linear-gradient(#0008,#000c);z-index:1}
+.card{background:rgba(20,20,35,.88);border:1px solid rgba(0,229,255,.35);border-radius:24px;max-width:420px;width:100%;padding:22px;text-align:center;z-index:5;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;top:0;left:-100%;width:100%;height:3px;background:linear-gradient(90deg,transparent,#00e5ff,#ff00e1,transparent);animation:shine 2.5s infinite}
+.steps{display:flex;align-items:center;justify-content:center;margin-bottom:14px}.step-dot{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;background:#222;color:#888;border:2px solid #333}
+.step-dot.active{background:#00e5ff;color:#fff;border-color:#00e5ff}.step-dot.done{background:#00ff88;color:#000;border-color:#00ff88}
+.step-line{width:28px;height:4px;background:#333}.step-line i{display:block;height:100%;width:0;background:#00e5ff}.step-line.full i{width:100%}
+.badge{display:inline-block;font-size:11px;font-weight:800;padding:6px 10px;border-radius:99px;background:rgba(0,229,255,.15);color:#00e5ff;border:1px solid #00e5ff66}
+h1{font-size:24px;margin:8px 0;text-transform:uppercase}h1 span{color:#00e5ff}p.desc{color:#bbb;font-size:14px;line-height:1.6}
+.btn{display:block;width:100%;padding:15px;border-radius:14px;font-weight:800;font-size:15px;margin-top:12px;border:0;cursor:pointer;text-decoration:none}
+.btn-join{background:linear-gradient(135deg,#00e5ff,#0088ff);color:#fff;animation:playError 1.8s infinite}.btn-done{background:#fff;color:#333}.btn-success{background:#00ff88;color:#000}
+.btn-disabled{background:#3a3a5a;color:#888}.btn-orange{background:linear-gradient(135deg,#ffaa00,#ff6600);color:#000}.btn-dark{background:#2a2a44;color:#fff}
+.hidden{display:none}.timer-box{margin:14px 0;padding:14px;border:1px dashed #00e5ff88;border-radius:14px}.big-timer{font-size:52px;font-weight:900;color:#00e5ff;animation:timerPulse 1s infinite}
+.check-circle{width:80px;height:80px;margin:0 auto 10px;border-radius:50%;border:3px solid #00ff88;display:flex;align-items:center;justify-content:center;font-size:40px;color:#00ff88}
+.success-title{font-size:22px;font-weight:900;color:#00ff88}.code-box{background:#000;border:2px dashed #00ff88;border-radius:14px;padding:16px;margin:12px 0}.code-text{font-size:26px;font-weight:900;letter-spacing:2px;font-family:monospace}
+.input-code{width:100%;padding:15px;border-radius:14px;border:2px solid #333;background:#1a1a2e;color:#fff;font-size:20px;font-weight:900;letter-spacing:3px;text-align:center;text-transform:uppercase;margin-top:12px;outline:none}
+.error-msg{color:#ff5555;font-size:12px;font-weight:700;margin-top:8px}.link-box{background:#1a1a2e;border:1px solid #00ff88;border-radius:12px;padding:12px;margin-top:12px;text-align:left;word-break:break-all;font-size:12px}
+.row2{display:flex;gap:10px}.row2 .btn{flex:1}.join-status{font-size:12px;font-weight:800;margin-top:10px;padding:10px;border-radius:10px}.belum{background:#ff3b3b22;color:#ff8888}.sudah{background:#00ff8822;color:#00ff88}
+@keyframes floatY{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+@keyframes playError{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@keyframes timerPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes shine{0%{left:-100%}100%{left:100%}}
+@media(max-width:480px){.manz-intro{font-size:78px}}
+</style></head><body>
+<div id="intro"><div class="manz-intro">MANZ</div><div class="intro-sub">EDITION WEBSITE</div><button class="skip-btn" id="skipBtn">SKIP ▶</button></div>
+<div id="main" class="hidden"><video id="bgVideo" muted loop playsinline autoplay><source src="https://cdn.videy.co/IXjEbZw91.mp4"></video><div class="bg-overlay"></div>
+<div class="card" id="step1"><div class="steps"><div class="step-dot active">1</div><div class="step-line"><i></i></div><div class="step-dot">2</div><div class="step-line"><i></i></div><div class="step-dot">3</div><div class="step-line"><i></i></div><div class="step-dot">4</div></div>
+<span class="badge">LANGKAH 1 / 4 • WAJIB JOIN</span><div style="font-size:48px;margin:8px 0;animation:floatY 2.2s infinite">📢</div>
+<h1>Join <span>Saluran Dulu</span></h1><p class="desc">Join saluran untuk lanjut ke langkah berikutnya.</p>
+<div id="joinStatus" class="join-status belum">Belum Join</div>
+<a class="btn btn-join" id="joinBtn" href="https://whatsapp.com/channel/0029VbE6LBa8fewn1zksom2I" target="_blank">JOIN SALURAN ➜</a>
+<button class="btn btn-done" onclick="goStep2()">SUDAH JOIN</button></div>
+<div class="card hidden" id="step2"><div class="steps"><div class="step-dot done">✓</div><div class="step-line full"><i></i></div><div class="step-dot active">2</div><div class="step-line"><i></i></div><div class="step-dot">3</div><div class="step-line"><i></i></div><div class="step-dot">4</div></div>
+<div style="font-size:48px;animation:floatY 2.2s infinite">🔍</div><h1>Sedang <span>Memverifikasi</span></h1>
+<div class="timer-box"><div style="font-size:11px;color:#00e5ff;font-weight:800">SISA WAKTU</div><div class="big-timer" id="timer">--</div></div>
+<button class="btn btn-disabled" id="btnStep2" disabled>MENUNGGU...</button></div>
+<div class="card hidden" id="step3"><div class="steps"><div class="step-dot done">✓</div><div class="step-line full"><i></i></div><div class="step-dot done">✓</div><div class="step-line full"><i></i></div><div class="step-dot active">3</div><div class="step-line"><i></i></div><div class="step-dot">4</div></div>
+<div id="humanTask"><div style="font-size:48px;animation:floatY 2.2s infinite">🛡️</div><h1>Verifikasi <span>Keamanan</span></h1><p class="desc">Selesaikan verifikasi untuk dapat kode.</p>
+<div style="display:flex;justify-content:center;margin:14px 0"><div class="g-recaptcha" data-sitekey="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI" data-callback="onRecaptchaSukses"></div></div>
+<p class="desc" id="recaptchaInfo">Belum terverifikasi</p><button class="btn btn-disabled" id="btnHuman" disabled>VERIFIKASI DULU</button></div>
+<div id="humanDone" class="hidden"><div class="check-circle">✓</div><div class="success-title">Berhasil</div><p class="desc">Kode ini hanya untuk perangkat ini.</p>
+<div class="code-box"><div style="font-size:11px;color:#00ff88;font-weight:800">KODE VERIFIKASI</div><div class="code-text" id="kodeTampil">---- ---- ----</div></div>
+<div class="row2"><button class="btn btn-dark" onclick="salinKode(this)">SALIN</button><button class="btn btn-success" onclick="goStep4()">LANJUT ➜</button></div></div></div>
+<div class="card hidden" id="step4"><div class="steps"><div class="step-dot done">✓</div><div class="step-line full"><i></i></div><div class="step-dot done">✓</div><div class="step-line full"><i></i></div><div class="step-dot done">✓</div><div class="step-line full"><i></i></div><div class="step-dot active">4</div></div>
+<div id="inputWrap"><div style="font-size:48px;animation:floatY 2.2s infinite">🔑</div><h1>Masukkan <span>Kode</span></h1><p class="desc">Masukkan kode dari langkah sebelumnya.</p>
+<input class="input-code" id="inputKode" placeholder="XXXX XXXX XXXX" maxlength="14"><div class="error-msg hidden" id="errorKode">Kode tidak valid.</div>
+<button class="btn btn-orange" onclick="cekKode()">GENERATE LINK</button></div>
+<div id="linkWrap" class="hidden"><div class="check-circle">✓</div><div class="success-title">Link Dibuat</div><div class="link-box" id="linkTampil"></div>
+<div class="row2"><button class="btn btn-dark" onclick="salinLink(this)">SALIN LINK</button><a class="btn btn-success" id="bukaLinkBtn" href="#" target="_blank">BUKA ↗</a></div></div></div></div>
+<script>
+let sudahKlik=false,kodeAsli="",linkHasil="",timerInterval=null,muteTimeout=null;
+function hash(s){let h=0;for(let i=0;i<s.length;i++){h=((h<<5)-h)+s.charCodeAt(i);h=h&h}return h}
+function getDev(){let id=localStorage.getItem('manz_device_id');if(!id){let r='';let c='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';for(let i=0;i<16;i++)r+=c[Math.floor(Math.random()*c.length)];id='DEV-'+r+'-'+Math.abs(hash(navigator.userAgent+screen.width)).toString(36).toUpperCase();localStorage.setItem('manz_device_id',id)}return id}
+let DEV=getDev();
+function bikinKode(){let chars='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let seed=DEV+'|MANZ-SECRET-2026';let out=[];for(let k=0;k<3;k++){let n=Math.abs(hash(seed+(k?'|'+(k+1):'')));let s='';for(let i=0;i<4;i++){s+=chars[n%chars.length];n=Math.floor(n/31)+7}out.push(s)}return out.join(' ')}
+let intro=document.getElementById('intro'),main=document.getElementById('main'),bg=document.getElementById('bgVideo'),pindah=false;
+function skipIntro(){if(pindah)return;pindah=true;intro.classList.add('fade-out');setTimeout(()=>{intro.style.display='none';main.classList.remove('hidden');requestAnimationFrame(()=>main.classList.add('show'));bg.muted=true;bg.play()},700)}
+document.getElementById('skipBtn').addEventListener('click',e=>{e.stopPropagation();skipIntro()});
+setTimeout(skipIntro,5000);
+document.getElementById('joinBtn').addEventListener('click',()=>{sudahKlik=true;let st=document.getElementById('joinStatus');st.className='join-status sudah';st.textContent='Sudah Join'});
+function pindahStage(a,b,cb){let dari=document.getElementById(a),ke=document.getElementById(b);dari.classList.add('hidden');ke.classList.remove('hidden');if(cb)cb();history.pushState(null,null,location.href)}
+function startTimer(){let btn=document.getElementById('btnStep2');let dur=Math.ceil(bg.duration)||15;let sec=dur;document.getElementById('timer').textContent=sec;btn.disabled=true;btn.className='btn btn-disabled';btn.textContent='MENUNGGU...';clearInterval(timerInterval);timerInterval=setInterval(()=>{sec--;document.getElementById('timer').textContent=sec;if(sec<=0){clearInterval(timerInterval);btn.disabled=false;btn.className='btn btn-success';btn.textContent='LANJUT ➜';btn.onclick=goStep3}},1000);return dur}
+function goStep2(){if(!sudahKlik){let st=document.getElementById('joinStatus');st.textContent='Belum Join - Join Dulu';return}pindahStage('step1','step2',()=>{bg.muted=true;bg.currentTime=0;bg.play().then(()=>setTimeout(()=>{bg.muted=false;bg.volume=1;let d=startTimer();muteTimeout=setTimeout(()=>{bg.muted=true},d*1000)},80))})}
+function onRecaptchaSukses(){document.getElementById('recaptchaInfo').textContent='Verifikasi berhasil';document.getElementById('recaptchaInfo').style.color='#00ff88';let b=document.getElementById('btnHuman');b.disabled=false;b.className='btn btn-success';b.textContent='LANJUT AMBIL KODE ➜';b.onclick=()=>{kodeAsli=bikinKode();document.getElementById('kodeTampil').textContent=kodeAsli;document.getElementById('humanTask').classList.add('hidden');document.getElementById('humanDone').classList.remove('hidden')}}
+function salinKode(btn){navigator.clipboard?.writeText(document.getElementById('kodeTampil').textContent);btn.textContent='Copied ✓'}
+function goStep3(){clearInterval(timerInterval);clearTimeout(muteTimeout);pindahStage('step2','step3',()=>{bg.muted=true;bg.play();if(window.grecaptcha)grecaptcha.reset();document.getElementById('humanTask').classList.remove('hidden');document.getElementById('humanDone').classList.add('hidden');let b=document.getElementById('btnHuman');b.disabled=true;b.className='btn btn-disabled';b.textContent='VERIFIKASI DULU'})}
+function goStep4(){pindahStage('step3','step4',()=>{document.getElementById('inputWrap').classList.remove('hidden');document.getElementById('linkWrap').classList.add('hidden');document.getElementById('inputKode').value='';document.getElementById('errorKode').classList.add('hidden')})}
+function cekKode(){let inp=document.getElementById('inputKode').value.trim().toUpperCase().replace(/\s/g,'');let benar=bikinKode().replace(/\s/g,'');if(!inp||inp!==benar||inp!==kodeAsli.replace(/\s/g,'')){document.getElementById('errorKode').classList.remove('hidden');return}linkHasil='https://whatsapp.com/channel/0029VbE6LBa8fewn1zksom2I?code='+benar+'-'+Date.now().toString(36).toUpperCase();document.getElementById('linkTampil').textContent=linkHasil;document.getElementById('bukaLinkBtn').href=linkHasil;document.getElementById('inputWrap').classList.add('hidden');document.getElementById('linkWrap').classList.remove('hidden')}
+function salinLink(btn){navigator.clipboard?.writeText(linkHasil);btn.textContent='Copied ✓'}
+history.pushState(null,null,location.href);window.onpopstate=()=>history.pushState(null,null,location.href);
+</script></body></html>
